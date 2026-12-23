@@ -55,6 +55,8 @@ button:focus-visible{outline:none;filter:brightness(1.12)}#ed button:focus-visib
 #frame{right:calc(max(2vw,50% - 720px) + min(11vh,105px));bottom:calc(var(--h) + min(35.8vh,347px));height:min(12vh,122px);aspect-ratio:1.16;rotate:-2deg;padding:8px;display:grid;place-items:center;background:#fbeed2;border:9px solid #d99a2b;outline:4px solid var(--line);border-radius:12px 9px 13px 8px}
 #frame{translate:var(--fx,0) var(--fy,0)}#frame.fell{rotate:13deg}#frame.fell.now{animation:drop 1.15s linear}
 @keyframes drop{0%{translate:0 0;rotate:-2deg;animation-timing-function:cubic-bezier(.55,0,.9,.55)}52%{translate:var(--fx) var(--fy);rotate:21deg;animation-timing-function:cubic-bezier(.2,.7,.5,1)}68%{translate:var(--fx) calc(var(--fy) - 26px);rotate:4deg;animation-timing-function:cubic-bezier(.5,0,.9,.6)}82%{translate:var(--fx) var(--fy);rotate:16deg}90%{translate:var(--fx) calc(var(--fy) - 6px);rotate:12deg}100%{translate:var(--fx) var(--fy);rotate:13deg}}
+#ring{all:unset;position:fixed;z-index:3;cursor:pointer;border-radius:50% 50% 30% 30%}#ring[hidden],.hell #ring{display:none}#ring:focus-visible{outline:3px solid #fff}.hell #bell{display:none}
+#bell>g{transform-box:fill-box;transform-origin:50% 0;animation:sway 5s ease-in-out infinite}#bell.now>g{animation:peal 1.3s ease-out}@keyframes sway{0%,72%,100%{rotate:0deg}78%{rotate:9deg}84%{rotate:-7deg}90%{rotate:4deg}95%{rotate:-2deg}}@keyframes peal{12%{rotate:26deg}30%{rotate:-22deg}48%{rotate:16deg}66%{rotate:-10deg}84%{rotate:5deg}100%{rotate:0deg}}
 #win{overflow:visible}.stick{transform-box:fill-box;transform-origin:50% 60%}.stick:not(.off) .end{display:none}.stick.off :is(.lamp,.wick){opacity:0!important;transition:opacity .12s}#hung>g,#fallen>g:not(.stick){transform-box:fill-box;transform-origin:50% 50%}#doll{transform-box:fill-box;transform-origin:50% 100%}#doll.fell{translate:-46px 281px;rotate:-84deg}#doll.fell.now{animation:tumble 1.2s linear}#doll.tap{animation:dolltap .32s ease-out}@keyframes dolltap{25%{rotate:calc(var(--w,3deg)*-1)}60%{rotate:calc(var(--w,3deg)*.7)}}
 @keyframes tumble{0%{translate:0 0;rotate:0deg;animation-timing-function:ease-in}14%{translate:-6px 0;rotate:-22deg;animation-timing-function:cubic-bezier(.5,0,.9,.6)}56%{translate:-46px 281px;rotate:-104deg;animation-timing-function:cubic-bezier(.2,.7,.5,1)}72%{translate:-46px 252px;rotate:-70deg;animation-timing-function:cubic-bezier(.5,0,.9,.6)}86%{translate:-46px 281px;rotate:-90deg}100%{translate:-46px 281px;rotate:-84deg}}
 #frame.tap{animation:tap .32s ease-out;transform-origin:50% 0}@keyframes tap{25%{rotate:calc(-2deg - var(--w,3deg))}60%{rotate:calc(-2deg + var(--w,3deg)*.7)}}
@@ -194,6 +196,7 @@ button:focus-visible{outline:none;filter:brightness(1.12)}#ed button:focus-visib
     <path d="M-16 -8Q42 4 62 -8Q56 96 -2 154Q14 210 4 262Q-14 268 -30 260Q-22 200 -18 156Q-26 70 -16 -8Z" fill="#2f7a55"/><path d="M216 -8Q158 4 138 -8Q144 96 202 154Q186 210 196 262Q214 268 230 260Q222 200 218 156Q226 70 216 -8Z" fill="#2f7a55"/>
     <path d="M10 4Q12 78 -8 138M36 2Q30 70 2 130M-12 172Q-6 210 -14 250M190 4Q188 78 208 138M164 2Q170 70 198 130M212 172Q206 210 214 250" fill="none" stroke="#1d5439" stroke-width="4"/>
     <path d="M-22 146Q-8 158 6 146L5 162Q-8 172 -22 161ZM222 146Q208 158 194 146L195 162Q208 172 222 161Z" fill="#ffc83d"/>
+    <g id="bell"></g>
     <path d="M-28 -14Q100 -24 228 -14L226 4Q206 22 184 6Q162 26 142 6Q120 26 100 6Q80 26 58 6Q38 26 16 6Q-6 22 -26 4Z" fill="#3b8e65"/>
     <path d="M-34 -16H234" stroke-width="13"/><path d="M-34 -16H234" stroke="#e0a63a" stroke-width="5"/>
     <path d="M-16 258Q100 250 216 258L212 276Q100 268 -12 276Z" fill="#fbeed2"/>
@@ -357,6 +360,7 @@ body.hell[data-mood=dark]{--wall:#0c0305;--stripe:#090204;--floor:#070304;--glow
   <h1>메리 나락 크리스마스</h1>
   <p>이번 크리스마스는 뭘 하며 보낼까?</p>
   <div class="row"><button class="go" id="start">설문 시작하기</button><button class="go" id="setup" aria-haspopup="dialog">설정</button><button class="go" id="leave">게임 끄기</button><small id="f11">F11을 누른 후 플레이 해주세요. (권장)</small></div>
+    <button type="button" id="ring" aria-label="종 울리기: 눈밭 노래 다시 보기" hidden></button>
 </main>
 <div id="got" hidden><button type="button" id="gotb" aria-expanded="false" aria-controls="gotl"><span></span><i></i></button><p id="gotn" role="status"></p>
     <div id="gotl" hidden><ol></ol><button type="button">모은 엔딩 지우기</button></div></div>
