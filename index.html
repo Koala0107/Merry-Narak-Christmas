@@ -279,6 +279,7 @@ button:focus-visible{outline:none;filter:brightness(1.12)}#ed button:focus-visib
   <svg width="0" height="0"><defs><clipPath id="sk"><path d="M13 14H39V42Q40 49 48 51Q59 54 57 64Q55 71 45 71H24Q12 71 12 58Z"/></clipPath><g id="stocking"><path d="M13 14H39V42Q40 49 48 51Q59 54 57 64Q55 71 45 71H24Q12 71 12 58Z" fill="var(--c)"/><g clip-path="url(#sk)" stroke="none" fill="#fbeed2"><circle cx="57" cy="63" r="12"/><circle cx="11" cy="68" r="12"/><path d="M8 28H44V33H8ZM8 38H44V41H8Z"/></g><path d="M13 14H39V42Q40 49 48 51Q59 54 57 64Q55 71 45 71H24Q12 71 12 58Z" fill="none"/><path d="M12 6H40Q44 6 44 10V16Q44 20 40 20H12Q8 20 8 16V10Q8 6 12 6Z" fill="#fff"/></g></defs></svg>
   <div id="tank" class="prop"></div>
   <div id="socks" class="prop socks"></div>
+  <svg id="cake" class="prop" viewBox="0 0 300 214" stroke="#3a1218" stroke-width="5"></svg>
   <div id="near" class="mates"></div>
   <div id="shade"></div><div id="lights"></div><div id="extra"><b></b></div>
 </div>
@@ -292,7 +293,8 @@ button:focus-visible{outline:none;filter:brightness(1.12)}#ed button:focus-visib
 #mute{justify-self:center;min-height:48px;margin-top:4px;padding:4px 24px;font-size:21px}#set #mute{min-height:58px;padding:6px 34px;font-size:26px}
 main{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:90px 16px max(18px,env(safe-area-inset-bottom));gap:10px}
 @media(min-width:1001px){#sound{right:auto;left:14px;justify-items:start}}
-#title{justify-content:center;gap:16px;text-align:center}
+#title{justify-content:center;gap:16px;text-align:center}#title .row{position:relative}
+#f11{position:absolute;top:calc(100% + 16px);left:50%;translate:-50%;white-space:nowrap;font-size:22px;color:#fff;paint-order:stroke;-webkit-text-stroke:6px #2a1518}.hell #f11{display:none} 
 #title h1{margin:0;font-size:clamp(33px,8.4vw,74px);line-height:1;color:#fff;paint-order:stroke;-webkit-text-stroke:12px #2a1518}
 #title p:empty{display:none}#title p{margin:0;font-size:clamp(21px,3vw,27px);max-width:26em;color:#fff;paint-order:stroke;-webkit-text-stroke:7px #2a1518}
 .go{min-height:58px;padding:6px 34px;border-radius:30px 26px 32px 24px;background:#ffc83d;color:#2a1518;border:5px solid #2a1518;font-size:26px}
@@ -354,7 +356,7 @@ body.hell[data-mood=dark]{--wall:#0c0305;--stripe:#090204;--floor:#070304;--glow
 <main id="title">
   <h1>메리 나락 크리스마스</h1>
   <p>이번 크리스마스는 뭘 하며 보낼까?</p>
-  <div class="row"><button class="go" id="start">설문 시작하기</button><button class="go" id="setup" aria-haspopup="dialog">설정</button><button class="go" id="leave">게임 끄기</button></div>
+  <div class="row"><button class="go" id="start">설문 시작하기</button><button class="go" id="setup" aria-haspopup="dialog">설정</button><button class="go" id="leave">게임 끄기</button><small id="f11">F11을 누른 후 플레이 해주세요. (권장)</small></div>
 </main>
 <div id="got" hidden><button type="button" id="gotb" aria-expanded="false" aria-controls="gotl"><span></span><i></i></button><p id="gotn" role="status"></p>
     <div id="gotl" hidden><ol></ol><button type="button">모은 엔딩 지우기</button></div></div>
@@ -396,10 +398,11 @@ body.hell[data-mood=dark]{--wall:#0c0305;--stripe:#090204;--floor:#070304;--glow
 #all .pupil{position:absolute;inset:0;opacity:0;transition:opacity 3s 1.5s}
 [data-mood=dark] #all .pupil{opacity:1}
 
-#cake{position:absolute;left:50%;bottom:0;translate:-50%;height:min(36%,230px);width:auto;overflow:visible;pointer-events:none;transform-origin:50% 100%}
+
+#cake{left:50%;bottom:min(322px,34vh);translate:-50%;height:clamp(230px,19vh,300px);width:auto;overflow:visible;pointer-events:none;transform-origin:50% 100%}
 #cake.new{animation:place .55s cubic-bezier(.3,1.5,.5,1)}
 #stage #actor{position:relative;z-index:1}
-#stage:not(.set) #cake,.party #cake,[data-mood=dark] #cake{display:none}
+#cake:empty,body:has(#play[hidden]) #cake,.party #cake,[data-mood=dark] #cake{display:none}
 
 body:not(.party):not([data-mood=dark]) #stage.set:has(~#card):not(:has(~#card #opts>button:nth-of-type(3)~#own)){margin-bottom:64px}
 @media(max-height:1099px){body:not(.party):not([data-mood=dark]) #stage.set #actor{align-self:flex-start;height:calc(100% - min(33%,212px))}}
@@ -560,7 +563,7 @@ body.theend{background:#000!important;transition:none;cursor:none}body.theend>*{
 @media(max-height:600px){main{padding-top:56px}#say{min-height:1.3em;font-size:24px}#opts{min-height:0}#card{padding-block:8px 12px}}
 </style>
 <main id="play" hidden>
-  <div id="stage" aria-hidden="true"><div id="all"></div><div id="actor"></div><svg id="cake" class="prop" viewBox="0 0 300 214" stroke="#3a1218" stroke-width="5"></svg></div>
+  <div id="stage" aria-hidden="true"><div id="all"></div><div id="actor"></div></div>
   <section id="card">
     <svg id="holly" viewBox="0 0 90 56" stroke="#1d1a1c" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M44 34Q38 28 30 31Q27 22 18 25Q12 17 4 20Q8 28 5 34Q14 36 15 44Q24 41 29 47Q38 46 44 34Z" fill="#2f8a5b"/><path d="M46 34Q52 28 60 31Q63 22 72 25Q78 17 86 20Q82 28 85 34Q76 36 75 44Q66 41 61 47Q52 46 46 34Z" fill="#3f9d69"/><path d="M12 25L40 35M78 25L50 35" fill="none" stroke-width="3"/><circle cx="39" cy="29" r="8" fill="#e0394a"/><circle cx="53" cy="28" r="8" fill="#e0394a"/><circle cx="46" cy="40" r="8" fill="#ff5a5f"/></svg>
     <div id="head"><span id="num"></span><span id="tag"></span></div>
